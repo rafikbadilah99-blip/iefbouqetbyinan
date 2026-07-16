@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ief Bouqet - Premium Gift & Bouquet</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Ief Bouqet</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#catalog">Katalog</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+            <li><a href="#cart" class="cart-icon-btn">Keranjang (<span id="cart-count">0</span>)</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Elegansi dalam Setiap Rangkaian</h1>
+            <p>Temukan momen terbaikmu bersama hadiah premium dari <strong>Ief Bouqet</strong>.</p>
+            <a href="#catalog" class="btn">Lihat Katalog</a>
+        </div>
+    </header>
+
+    <section id="catalog" class="catalog-section">
+        <h2 class="section-title">Katalog Produk Kami</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-img" style="background-color: #f5d6d6;">🌸</div>
+                <div class="product-info">
+                    <h3>Buket Bunga Premium</h3>
+                    <p class="description">Rangkaian bunga segar/artificial premium untuk momen spesial.</p>
+                    <p class="price">Rp 150.000</p>
+                    <button class="btn-add-to-cart" onclick="addToCart('Buket Bunga Premium', 150000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img" style="background-color: #e3d5ca;">🎀</div>
+                <div class="product-info">
+                    <h3>Buket Pita Satin</h3>
+                    <p class="description">Buket estetik dari pita satin handmade yang awet selamanya.</p>
+                    <p class="price">Rp 85.000</p>
+                    <button class="btn-add-to-cart" onclick="addToCart('Buket Pita Satin', 85000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img" style="background-color: #d8e2dc;">🍫</div>
+                <div class="product-info">
+                    <h3>Buket Snack</h3>
+                    <p class="description">Kombinasi berbagai snack favorit yang disusun dengan cantik.</p>
+                    <p class="price">Rp 100.000</p>
+                    <button class="btn-add-to-cart" onclick="addToCart('Buket Snack', 100000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img" style="background-color: #ffe5ec;">💵</div>
+                <div class="product-info">
+                    <h3>Buket Uang (Money Bouquet)</h3>
+                    <p class="description">Hadiah eksklusif berupa rangkaian lembaran uang tunai asli.</p>
+                    <p class="price">Rp 200.000</p>
+                    <button class="btn-add-to-cart" onclick="addToCart('Buket Uang', 200000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img" style="background-color: #f0efa6;">🎂</div>
+                <div class="product-info">
+                    <h3>Snack Tower</h3>
+                    <p class="description">Menara snack bertingkat megah sebagai pengganti kue ulang tahun.</p>
+                    <p class="price">Rp 250.000</p>
+                    <button class="btn-add-to-cart" onclick="addToCart('Snack Tower', 250000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img" style="background-color: #cddafd;">🎁</div>
+                <div class="product-info">
+                    <h3>Bloom Box</h3>
+                    <p class="description">Kotak eksklusif berisi perpaduan bunga dan balon balon cantik.</p>
+                    <p class="price">Rp 175.000</p>
+                    <button class="btn-add-to-cart" onclick="addToCart('Bloom Box', 175000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>Tentang Ief Bouqet</h2>
+            <p>Dibuat dengan cinta dan ketelitian oleh <strong>Inan Febri Nisrina</strong> (Owner). Kami berkomitmen untuk mengubah setiap perasaan bahagia, terima kasih, dan cinta Anda menjadi sebuah rangkaian buket yang indah dan berkesan.</p>
+        </div>
+    </section>
+
+    <section id="cart" class="cart-section">
+        <h2>Keranjang Pemesanan</h2>
+        <div class="cart-container">
+            <div class="cart-items" id="cart-items-container">
+                <p class="empty-cart">Keranjang Anda masih kosong.</p>
+            </div>
+            
+            <div class="cart-summary">
+                <h3>Detail Pesanan</h3>
+                <div class="summary-row">
+                    <span>Total Item:</span>
+                    <span id="total-items">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total Harga:</span>
+                    <span id="total-price">Rp 0</span>
+                </div>
+                
+                <form id="order-form" onsubmit="checkoutToWhatsapp(event)">
+                    <input type="text" id="buyer-name" placeholder="Nama Lengkap Anda" required>
+                    <input type="tel" id="buyer-phone" placeholder="Nomor WhatsApp (e.g. 08123xxx)" required>
+                    <textarea id="order-notes" placeholder="Catatan Tambahan (Pilihan Warna Wrap, Request Tulisan Kartu Ucapan, dll.)" rows="3"></textarea>
+                    <button type="submit" class="btn btn-checkout">Pesan Sekarang via WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ief Bouqet by Inan Febri Nisrina. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
